@@ -1,0 +1,74 @@
+{
+  "title": "Roborock Q5 Pro Local",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Roborock Q5 Pro Local",
+        "description": "Gib die lokale IP-Adresse und den Geräteschlüssel ein. Es wird keine Verbindung zu einem Roborock-Konto hergestellt.",
+        "data": {
+          "name": "Name",
+          "host": "Lokale IPv4-Adresse",
+          "local_key": "Lokaler Schlüssel (16 Byte)"
+        }
+      },
+      "reconfigure": {
+        "title": "Roborock Q5 Pro Local",
+        "description": "Gib die lokale IP-Adresse und den Geräteschlüssel ein. Es wird keine Verbindung zu einem Roborock-Konto hergestellt.",
+        "data": {
+          "name": "Name",
+          "host": "Lokale IPv4-Adresse",
+          "local_key": "Lokaler Schlüssel (16 Byte)"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Gib eine private IPv4-Adresse ein.",
+      "invalid_key": "Der lokale Schlüssel muss 16 Byte lang sein.",
+      "cannot_connect": "Keine Verbindung über TCP 58867. Prüfe IP-Adresse, Firewall und lokalen Schlüssel.",
+      "invalid_response": "Antwort konnte nicht entschlüsselt werden. Prüfe Schlüssel und Protokollversion.",
+      "different_key": "Gib den ursprünglichen Schlüssel ein. Bei geändertem Schlüssel die Integration entfernen und neu hinzufügen."
+    },
+    "abort": {
+      "already_configured": "Bereits eingerichtet.",
+      "reconfigure_successful": "Konfiguration aktualisiert."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Akku"
+      },
+      "clean_area": {
+        "name": "Gereinigte Fläche"
+      },
+      "clean_time": {
+        "name": "Reinigungsdauer"
+      },
+      "error_code": {
+        "name": "Fehlercode"
+      },
+      "main_brush_work_time": {
+        "name": "Hauptbürste Betriebszeit"
+      },
+      "side_brush_work_time": {
+        "name": "Seitenbürste Betriebszeit"
+      },
+      "filter_work_time": {
+        "name": "Filter Betriebszeit"
+      },
+      "sensor_dirty_time": {
+        "name": "Sensor Betriebszeit"
+      }
+    },
+    "switch": {
+      "dnd": {
+        "name": "Bitte nicht stören"
+      }
+    },
+    "select": {
+      "selected_map": {
+        "name": "Ausgewählte Karte"
+      }
+    }
+  }
+}

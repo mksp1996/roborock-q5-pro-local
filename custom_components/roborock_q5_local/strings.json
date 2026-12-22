@@ -1,0 +1,74 @@
+{
+  "title": "Roborock Q5 Pro Local",
+  "config": {
+    "step": {
+      "user": {
+        "title": "Roborock Q5 Pro Local",
+        "description": "Enter the robot's local IP address and its local key. No Roborock account is contacted.",
+        "data": {
+          "name": "Name",
+          "host": "Local IPv4 address",
+          "local_key": "Local key (16 bytes)"
+        }
+      },
+      "reconfigure": {
+        "title": "Roborock Q5 Pro Local",
+        "description": "Enter the robot's local IP address and its local key. No Roborock account is contacted.",
+        "data": {
+          "name": "Name",
+          "host": "Local IPv4 address",
+          "local_key": "Local key (16 bytes)"
+        }
+      }
+    },
+    "error": {
+      "invalid_ip": "Enter a private IPv4 address.",
+      "invalid_key": "The local key must be 16 bytes.",
+      "cannot_connect": "Cannot connect to the robot over TCP 58867. Check the IP, firewall and local key.",
+      "invalid_response": "The response could not be decoded. Check the local key and protocol version.",
+      "different_key": "Enter the original local key. To use a changed key, remove and add the integration again."
+    },
+    "abort": {
+      "already_configured": "Already configured.",
+      "reconfigure_successful": "Configuration updated."
+    }
+  },
+  "entity": {
+    "sensor": {
+      "battery": {
+        "name": "Battery"
+      },
+      "clean_area": {
+        "name": "Cleaned area"
+      },
+      "clean_time": {
+        "name": "Cleaning duration"
+      },
+      "error_code": {
+        "name": "Error code"
+      },
+      "main_brush_work_time": {
+        "name": "Main brush usage"
+      },
+      "side_brush_work_time": {
+        "name": "Side brush usage"
+      },
+      "filter_work_time": {
+        "name": "Filter usage"
+      },
+      "sensor_dirty_time": {
+        "name": "Sensor usage"
+      }
+    },
+    "switch": {
+      "dnd": {
+        "name": "Do not disturb"
+      }
+    },
+    "select": {
+      "selected_map": {
+        "name": "Selected map"
+      }
+    }
+  }
+}
