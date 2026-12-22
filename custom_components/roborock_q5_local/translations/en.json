@@ -4,6 +4,43 @@
     "step": {
       "user": {
         "title": "Roborock Q5 Pro Local",
+        "description": "Choose one-time account login to retrieve the local key automatically, or manual setup.",
+        "menu_options": {
+          "cloud": "Retrieve local key automatically",
+          "manual": "Enter local key manually"
+        }
+      },
+      "cloud": {
+        "title": "One-time Roborock login",
+        "description": "Roborock sends an email code. Account details are used only during setup. No cloud control thereafter.",
+        "data": {
+          "email": "Email address",
+          "region": "Account region"
+        }
+      },
+      "code": {
+        "title": "Verification code",
+        "description": "Enter the code from Roborock. Restart setup if the code expired.",
+        "data": {
+          "code": "Verification code"
+        }
+      },
+      "device": {
+        "title": "Select Q5 Pro",
+        "data": {
+          "device": "Robot"
+        }
+      },
+      "lan": {
+        "title": "Local connection",
+        "description": "Local key retrieved. Enter the local IPv4 address from your router. Home Assistant validates the LAN connection.",
+        "data": {
+          "name": "Name",
+          "host": "Local IPv4 address"
+        }
+      },
+      "manual": {
+        "title": "Roborock Q5 Pro Local",
         "description": "Enter the robot's local IP address and its local key. No Roborock account is contacted.",
         "data": {
           "name": "Name",
@@ -26,11 +63,17 @@
       "invalid_key": "The local key must be 16 bytes.",
       "cannot_connect": "Cannot connect to the robot over TCP 58867. Check the IP, firewall and local key.",
       "invalid_response": "The response could not be decoded. Check the local key and protocol version.",
-      "different_key": "Enter the original local key. To use a changed key, remove and add the integration again."
+      "different_key": "Enter the original local key. To use a changed key, remove and add the integration again.",
+      "invalid_email": "Invalid email address.",
+      "code_request_failed": "Could not request code. Check region and Internet connection; if rate limited, try again later.",
+      "invalid_code_format": "Enter the numeric verification code.",
+      "login_failed": "Login or device lookup failed. Check the code or restart setup.",
+      "invalid_device": "Invalid device selection."
     },
     "abort": {
       "already_configured": "Already configured.",
-      "reconfigure_successful": "Configuration updated."
+      "reconfigure_successful": "Configuration updated.",
+      "no_supported_devices": "No Q5 Pro with a valid 1.0 local key found in this account."
     }
   },
   "entity": {
@@ -68,6 +111,17 @@
     "select": {
       "selected_map": {
         "name": "Selected map"
+      }
+    }
+  },
+  "selector": {
+    "region": {
+      "options": {
+        "auto": "Automatic",
+        "eu": "Europe",
+        "us": "USA",
+        "cn": "China",
+        "ru": "Russia"
       }
     }
   }

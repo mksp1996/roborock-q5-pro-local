@@ -2,12 +2,10 @@
 
 Eine unabhängige HACS-Integration für Home Assistant, zugeschnitten auf
 den **Roborock Q5 Pro (roborock.vacuum.a72)**, Firmware 02.04.66.
-Version **0.1.0 · experimentell**. Die Kommunikation dieser Integration
-läuft ausschließlich über das lokale Roborock-1.0-Protokoll (TCP 58867).
-Sie enthält weder Cloud-Anmeldung noch MQTT- oder Internet-Fallback.
+Version **0.2.0 · experimentell**. Neu: einmalige Kontoanmeldung per E-Mail und Bestätigungscode zum automatischen Abruf des Local Keys. Alle Steuerungs- und Statusabfragen danach laufen ausschließlich über das lokale Roborock-1.0-Protokoll (TCP 58867), ohne MQTT- oder Internet-Fallback.
 
 > Kein Root, kein Flashen. Ein bereits mit WLAN eingerichteter Roborock
-> und sein lokaler 16-Byte-Schlüssel sind erforderlich. Der Schlüssel ist
+> ist erforderlich. Den lokalen 16-Byte-Schlüssel kannst du automatisch abrufen. Der Schlüssel ist
 > nicht die Seriennummer und nicht der Mi Home Token.
 > Der Betrieb mit dieser Firmware ist noch nicht an einem echten Roboter
 > getestet. Bitte die Basisfunktionen zuerst einzeln prüfen.
@@ -38,15 +36,28 @@ widersprüchliche Befehle senden.
 4. Kategorie **Integration** wählen und hinzufügen.
 5. **Roborock Q5 Pro Local** herunterladen, Home Assistant neu starten.
 6. Einstellungen → Geräte & Dienste → Integration hinzufügen → **Roborock Q5 Pro Local**.
-7. Lokale IPv4-Adresse (z. B. aus dem Router), einen Namen und den lokalen
-   Geräteschlüssel eingeben. Die Einrichtung prüft die Verbindung mit
-   einem verschlüsselten `get_status`-Aufruf, ohne den Roboter zu bewegen.
+7. **Lokalen Schlüssel automatisch abrufen** wählen.
+8. Roborock-Konto-E-Mail und Region (Auto bzw. Europa) eingeben.
+9. Den per E-Mail erhaltenen Bestätigungscode in Home Assistant eingeben.
+10. Deinen Q5 Pro aus der Liste auswählen. Die lokale IPv4-Adresse
+    (z. B. aus dem Router) und den Namen eingeben; der Schlüssel wird automatisch übernommen.
+11. Die Einrichtung prüft die Verbindung mit einem verschlüsselten
+    `get_status`-Aufruf, ohne den Roboter zu bewegen.
 
-Zielversion: Home Assistant ab 2025.10; aktuelle Version empfohlen.
+Alternativ steht **Lokalen Schlüssel manuell eingeben** weiterhin zur Verfügung.
+Bereits eingerichtete lokale Einträge funktionieren ohne erneute Anmeldung.
+Der Anmeldevorgang verwendet die REST-API von python-roborock (v4 E-Mail-Login,
+v3 Geräteabruf). Nur Name, lokale IP und Local Key werden im HA-Eintrag gespeichert.
+E-Mail, Bestätigungscode und Cloud-Zugangstoken werden nicht im Eintrag gespeichert.
+Nach der Geräteauswahl sind keine weiteren Cloud-Anfragen erforderlich.
+Wenn kein Code ankommt: Region überprüfen oder nach einer Wartezeit neu versuchen.
+
+Zielversion: Home Assistant ab 2026.9; aktuelle Version empfohlen.
+Die Anmeldung nutzt python-roborock 7.1.1 bis unter 8 (geprüft mit 7.1.1 und 7.26.1).
 Die Integration nutzt die bereits in Home Assistant vorhandene
 `cryptography`-Bibliothek.
 
-### Lokalen Schlüssel erhalten
+### Optional: Local Key manuell erhalten
 
 Die offizielle Roborock-Integration benötigt bereits einen Geräteschlüssel.
 Je nach Home-Assistant-Version kann er in einem Roborock-Cache unter
@@ -68,7 +79,7 @@ Roborock-Konfiguration oder die Werkzeuge aus
 [python-roborock](https://github.com/Python-roborock/python-roborock), um
 die Gerätedaten deines eigenen Kontos zu erhalten. Das einmalige
 Beschaffen des Schlüssels kann eine Cloud-Anmeldung voraussetzen.
-Es gibt keinen Cloud-Login in dieser Integration.
+Die manuelle Einrichtung benötigt keinen Cloud-Login. Alternativ nutze den neuen automatischen Einrichtungsdialog.
 
 **Niemals** einen Local Key, ein vollständiges Storage-Backup, eine
 Seriennummer oder Cloud-Zugangsdaten in GitHub-Issues veröffentlichen.
@@ -139,11 +150,11 @@ Die Segment-IDs sind gerätespezifisch. Der Client erlaubt über
 ## Entwicklung & Status
 
 Der Paketcodec und LAN-Client werden offline mit Python-Unittests und
-einem simulierten TCP-Roboter getestet. Diese Tests ersetzen keine
+einem simulierten TCP-Roboter getestet. Die Einrichtung wird mit der echten python-roborock API-Struktur und simulierten Cloud-/LAN-Aufrufen getestet. Diese Tests ersetzen keine
 Prüfung auf realer Hardware oder in einer laufenden HA-Installation.
 
 ```bash
-python3 -m pip install cryptography
+python3 -m pip install homeassistant==2026.12.0 python-roborock==7.26.1 cryptography
 python3 -m unittest discover -s tests -v
 ```
 
@@ -155,3 +166,12 @@ Dieses Projekt nutzt eine eigene schlanke Implementierung des LAN-Clients
 und ist kein offizielles Produkt von Roborock oder Home Assistant.
 
 **Lizenz:** MIT.
+
+### Änderungen in v0.2.0
+
+- Neuer Konfigurationsassistent mit einmaliger E-Mail-Code-Anmeldung,
+  Geräteauswahl und automatischem Local-Key-Abruf.
+- Bestehende Einträge und manuelle Einrichtung bleiben erhalten.
+- 25 Offline-Tests erfolgreich mit HA 2026.9.0 / python-roborock 7.1.1
+  sowie HA 2026.12.0 / python-roborock 7.26.1.
+- Keine echten Kontodaten oder ein physischer Roboter wurden in den Tests verwendet.

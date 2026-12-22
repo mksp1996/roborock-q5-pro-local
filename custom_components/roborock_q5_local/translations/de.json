@@ -4,6 +4,43 @@
     "step": {
       "user": {
         "title": "Roborock Q5 Pro Local",
+        "description": "Wähle die einmalige Kontoanmeldung zum automatischen Abruf des lokalen Schlüssels oder die manuelle Einrichtung.",
+        "menu_options": {
+          "cloud": "Lokalen Schlüssel automatisch abrufen",
+          "manual": "Lokalen Schlüssel manuell eingeben"
+        }
+      },
+      "cloud": {
+        "title": "Einmalige Roborock-Anmeldung",
+        "description": "Ein Bestätigungscode wird von Roborock per E-Mail gesendet. Die Daten werden nur während der Einrichtung verarbeitet. Keine Cloud-Steuerung danach.",
+        "data": {
+          "email": "E-Mail-Adresse",
+          "region": "Kontoregion"
+        }
+      },
+      "code": {
+        "title": "Bestätigungscode",
+        "description": "Gib den von Roborock zugesandten Code ein. Bei abgelaufenem Code starte die Einrichtung neu.",
+        "data": {
+          "code": "Bestätigungscode"
+        }
+      },
+      "device": {
+        "title": "Q5 Pro auswählen",
+        "data": {
+          "device": "Roboter"
+        }
+      },
+      "lan": {
+        "title": "Lokale Verbindung",
+        "description": "Der Local Key wurde abgerufen. Gib jetzt die lokale IPv4-Adresse aus deinem Router ein. Home Assistant prüft die LAN-Verbindung.",
+        "data": {
+          "name": "Name",
+          "host": "Lokale IPv4-Adresse"
+        }
+      },
+      "manual": {
+        "title": "Roborock Q5 Pro Local",
         "description": "Gib die lokale IP-Adresse und den Geräteschlüssel ein. Es wird keine Verbindung zu einem Roborock-Konto hergestellt.",
         "data": {
           "name": "Name",
@@ -26,11 +63,17 @@
       "invalid_key": "Der lokale Schlüssel muss 16 Byte lang sein.",
       "cannot_connect": "Keine Verbindung über TCP 58867. Prüfe IP-Adresse, Firewall und lokalen Schlüssel.",
       "invalid_response": "Antwort konnte nicht entschlüsselt werden. Prüfe Schlüssel und Protokollversion.",
-      "different_key": "Gib den ursprünglichen Schlüssel ein. Bei geändertem Schlüssel die Integration entfernen und neu hinzufügen."
+      "different_key": "Gib den ursprünglichen Schlüssel ein. Bei geändertem Schlüssel die Integration entfernen und neu hinzufügen.",
+      "invalid_email": "Ungültige E-Mail-Adresse.",
+      "code_request_failed": "Der Code konnte nicht angefordert werden. Prüfe Kontoregion und Internetverbindung; bei zu vielen Anfragen später erneut versuchen.",
+      "invalid_code_format": "Gib den numerischen Bestätigungscode ein.",
+      "login_failed": "Anmeldung oder Geräteabruf fehlgeschlagen. Prüfe den Code und starte bei Bedarf die Einrichtung neu.",
+      "invalid_device": "Ungültige Geräteauswahl."
     },
     "abort": {
       "already_configured": "Bereits eingerichtet.",
-      "reconfigure_successful": "Konfiguration aktualisiert."
+      "reconfigure_successful": "Konfiguration aktualisiert.",
+      "no_supported_devices": "Kein Q5 Pro mit gültigem 1.0-Lokalschlüssel im Konto gefunden."
     }
   },
   "entity": {
@@ -68,6 +111,17 @@
     "select": {
       "selected_map": {
         "name": "Ausgewählte Karte"
+      }
+    }
+  },
+  "selector": {
+    "region": {
+      "options": {
+        "auto": "Automatisch",
+        "eu": "Europa",
+        "us": "USA",
+        "cn": "China",
+        "ru": "Russland"
       }
     }
   }

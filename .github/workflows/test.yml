@@ -3,13 +3,20 @@ on:
   push:
   pull_request:
 jobs:
-  protocol:
+  protocol-and-setup:
     runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        include:
+          - ha: "2026.9.0"
+            roborock: "7.1.1"
+          - ha: "2026.12.0"
+            roborock: "7.26.1"
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
-          python-version: "3.13"
-      - run: python -m pip install cryptography
+          python-version: "3.14.2"
+      - run: python -m pip install "homeassistant==${{ matrix.ha }}" "python-roborock==${{ matrix.roborock }}" cryptography
       - run: python -m compileall -q custom_components tools tests
       - run: python -m unittest discover -s tests -v
