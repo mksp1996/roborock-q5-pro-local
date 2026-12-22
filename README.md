@@ -2,7 +2,7 @@
 
 Eine unabhängige HACS-Integration für Home Assistant, zugeschnitten auf
 den **Roborock Q5 Pro (roborock.vacuum.a72)**, Firmware 02.04.66.
-Version **0.2.0 · experimentell**. Neu: einmalige Kontoanmeldung per E-Mail und Bestätigungscode zum automatischen Abruf des Local Keys. Alle Steuerungs- und Statusabfragen danach laufen ausschließlich über das lokale Roborock-1.0-Protokoll (TCP 58867), ohne MQTT- oder Internet-Fallback.
+Version **0.2.1 · experimentell**. Neu: einmalige Kontoanmeldung per E-Mail und Bestätigungscode zum automatischen Abruf des Local Keys. Alle Steuerungs- und Statusabfragen danach laufen ausschließlich über das lokale Roborock-1.0- oder L01-Protokoll (TCP 58867), ohne MQTT- oder Internet-Fallback.
 
 > Kein Root, kein Flashen. Ein bereits mit WLAN eingerichteter Roborock
 > ist erforderlich. Den lokalen 16-Byte-Schlüssel kannst du automatisch abrufen. Der Schlüssel ist
@@ -139,7 +139,7 @@ Die Segment-IDs sind gerätespezifisch. Der Client erlaubt über
 
 * **Keine Verbindung:** lokale IP, WLAN, VLAN-Firewall und TCP 58867
   prüfen. Nicht über Portweiterleitung ins Internet freigeben.
-* **Ungültige Antwort:** Schlüssel und 1.0-Protokoll überprüfen.
+* **Ungültige Antwort:** Schlüssel und IP-Adresse überprüfen (1.0/L01 werden automatisch versucht).
 * **Neue IP-Adresse:** Integration über das Drei-Punkte-Menü neu
   konfigurieren, denselben Schlüssel erneut eingeben.
 * **Keine DND- oder Kartenauswahl:** die Firmware stellt die
@@ -175,3 +175,11 @@ und ist kein offizielles Produkt von Roborock oder Home Assistant.
 - 25 Offline-Tests erfolgreich mit HA 2026.9.0 / python-roborock 7.1.1
   sowie HA 2026.12.0 / python-roborock 7.26.1.
 - Keine echten Kontodaten oder ein physischer Roboter wurden in den Tests verwendet.
+
+### Änderungen in v0.2.1
+
+- LAN-Handshake mit automatischer Auswahl zwischen 1.0 und L01.
+- L01-Verschlüsselung mit den Nonces des Handshakes über python-roborock.
+- Statusabfrage darf auf das andere Protokoll wechseln; Steuerbefehle werden nicht automatisch wiederholt.
+- Kein Cloud- oder MQTT-Fallback. Hardwaretest weiterhin ausstehend.
+- 31 Offline-Tests bestanden in beiden bisherigen HA/python-roborock-Testumgebungen, einschließlich TCP-Gegenstelle mit dem echten python-roborock-Codec.

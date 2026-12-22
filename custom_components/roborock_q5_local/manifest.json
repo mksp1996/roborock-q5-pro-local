@@ -12,5 +12,5 @@
   "requirements": [
     "python-roborock>=7.1.1,<8"
   ],
-  "version": "0.2.0"
+  "version": "0.2.1"
 }

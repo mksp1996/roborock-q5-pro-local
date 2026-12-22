@@ -73,7 +73,7 @@
     "abort": {
       "already_configured": "Bereits eingerichtet.",
       "reconfigure_successful": "Konfiguration aktualisiert.",
-      "no_supported_devices": "Kein Q5 Pro mit gültigem 1.0-Lokalschlüssel im Konto gefunden."
+      "no_supported_devices": "Kein Q5 Pro mit gültigem Lokalschlüssel im Konto gefunden."
     }
   },
   "entity": {

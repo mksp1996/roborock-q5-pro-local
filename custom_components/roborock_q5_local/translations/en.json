@@ -73,7 +73,7 @@
     "abort": {
       "already_configured": "Already configured.",
       "reconfigure_successful": "Configuration updated.",
-      "no_supported_devices": "No Q5 Pro with a valid 1.0 local key found in this account."
+      "no_supported_devices": "No Q5 Pro with a valid local key found in this account."
     }
   },
   "entity": {

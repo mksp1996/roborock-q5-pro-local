@@ -31,7 +31,7 @@ def home_fixture():
             HomeDataDevice("d1", "Kitchen", KEY, "q5", pv="1.0"),
             HomeDataDevice("d2", "Other", "abcdefghijklmnop", "other", pv="1.0"),
             HomeDataDevice("d3", "Bad key", "bad", "q5", pv="1.0"),
-            HomeDataDevice("d4", "Other protocol", "abcdefghijklmnop", "q5", pv="L01"),
+            HomeDataDevice("d4", "Other protocol", "abcdefghijklmnop", "q5", pv="B01"),
         ],
         received_devices=[
             HomeDataDevice("d5", "Shared", "abcdefghijklmnop", "q5", pv="1.0"),
@@ -78,3 +78,8 @@ class CloudSetup(unittest.IsolatedAsyncioTestCase):
         with self.assertRaises(TimeoutError):
             await cloud.fetch_devices(client, "012345")
         client.get_home_data_v3.assert_not_called()
+
+    def test_l01_device_is_supported(self):
+        home = home_fixture()
+        home.devices[0].pv = "L01"
+        self.assertEqual(cloud.extract_devices(home)["1"].local_key, KEY)

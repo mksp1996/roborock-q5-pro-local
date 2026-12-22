@@ -25,14 +25,14 @@ class LocalDevice:
 
 
 def extract_devices(home) -> dict[str, LocalDevice]:
-    """Filter owned/shared devices against the Q5 Pro model and 1.0 protocol."""
+    """Filter owned/shared devices against the Q5 Pro model and V1/L01 protocol."""
     products = {p.id: p.model for p in home.products or []}
     found = {}
     seen = set()
     for device in home.get_all_devices():
         if products.get(device.product_id) != MODEL:
             continue
-        if device.pv not in (None, "", "1.0"):
+        if device.pv not in (None, "", "1.0", "L01"):
             continue
         key = device.local_key
         if not isinstance(key, str) or len(key.encode()) != 16 or key in seen:
